@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SampahKu — Buang Sampah, Dapat Reward!</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- Ambient Background -->
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ───── NAVBAR ───── -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">♻</span>
+        <span>SampahKu</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#steps" class="nav-link">Cara Kerja</a>
+        <a href="#rewards" class="nav-link">Rewards</a>
+        <a href="#leaderboard" class="nav-link">Leaderboard</a>
+        <a href="#impact" class="nav-link">Dampak</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-pill btn-outline" onclick="openModal('login')">Masuk</button>
+        <button class="btn-pill btn-primary" onclick="openModal('register')">Daftar Gratis</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ───── HERO ───── -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="badge-pill" data-reveal>
+        <span class="badge-dot"></span>
+        450+ Warga Aktif di Jakarta
+      </div>
+      <h1 class="hero-title" data-reveal>
+        Buang Sampah,<br>
+        <span class="text-accent">Dapat Reward!</span>
+      </h1>
+      <p class="hero-desc" data-reveal>
+        Ekosistem pengelolaan limbah premium. Ubah setiap kontribusi lingkungan menjadi poin eksklusif dan pengalaman eco-luxury yang sesungguhnya.
+      </p>
+      <div class="hero-cta" data-reveal>
+        <button class="btn-hero" onclick="openModal('scan')">
+          <span class="btn-icon">⬡</span>
+          Scan & Kumpulkan
+        </button>
+        <a href="#steps" class="btn-ghost">
+          Lihat Cara Kerja <span>→</span>
+        </a>
+      </div>
+      <div class="hero-stats" data-reveal>
+        <div class="stat-chip">
+          <span class="stat-num">1.2T</span>
+          <span class="stat-label">Sampah Terolah</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-chip">
+          <span class="stat-num">85k</span>
+          <span class="stat-label">Poin Terkumpul</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-chip">
+          <span class="stat-num">450+</span>
+          <span class="stat-label">Warga Aktif</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual" data-reveal>
+      <div class="phone-mockup">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="app-header">
+            <div class="app-greeting">
+              <span class="app-wave">👋</span>
+              <div>
+                <div class="app-name">Halo, Budi!</div>
+                <div class="app-subtitle">Level: Gold Member</div>
+              </div>
+            </div>
+            <div class="app-notif">🔔</div>
+          </div>
+          <div class="app-points-card">
+            <div class="points-label">Total Poinmu</div>
+            <div class="points-value" id="demo-points">2,340</div>
+            <div class="points-bar-wrap">
+              <div class="points-bar" style="width:78%"></div>
+            </div>
+            <div class="points-next">660 pts ke Platinum →</div>
+          </div>
+          <div class="app-actions">
+            <div class="app-action-btn">
+              <span>📷</span>
+              <span>Scan</span>
+            </div>
+            <div class="app-action-btn">
+              <span>🗺️</span>
+              <span>Drop Point</span>
+            </div>
+            <div class="app-action-btn">
+              <span>🎁</span>
+              <span>Reward</span>
+            </div>
+            <div class="app-action-btn">
+              <span>📊</span>
+              <span>Riwayat</span>
+            </div>
+          </div>
+          <div class="app-activity">
+            <div class="activity-title">Aktivitas Terbaru</div>
+            <div class="activity-item">
+              <span class="activity-icon green">♻</span>
+              <div class="activity-text">
+                <div>Plastik 0.8kg</div>
+                <div class="activity-time">2 jam lalu</div>
+              </div>
+              <span class="activity-pts">+48 pts</span>
+            </div>
+            <div class="activity-item">
+              <span class="activity-icon blue">📦</span>
+              <div class="activity-text">
+                <div>Kardus 2.1kg</div>
+                <div class="activity-time">Kemarin</div>
+              </div>
+              <span class="activity-pts">+126 pts</span>
+            </div>
+            <div class="activity-item">
+              <span class="activity-icon orange">🔋</span>
+              <div class="activity-text">
+                <div>Baterai 0.3kg</div>
+                <div class="activity-time">3 hari lalu</div>
+              </div>
+              <span class="activity-pts">+60 pts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-glow"></div>
+      <div class="floating-badge badge-top">
+        <span>🌿</span> Eco Certified
+      </div>
+      <div class="floating-badge badge-bottom">
+        <span>⭐</span> Top 10% Warga
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── STEPS ───── -->
+  <section class="steps-section" id="steps">
+    <div class="section-header" data-reveal>
+      <div class="section-tag">Cara Kerja</div>
+      <h2 class="section-title">Langkah Menuju<br><em>Eco-Luxury</em></h2>
+      <p class="section-desc">Empat langkah sederhana untuk mulai berkontribusi dan mendapat reward premium.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card" data-reveal data-delay="0">
+        <div class="step-num">01</div>
+        <div class="step-icon">🌿</div>
+        <h3>Pilah</h3>
+        <p>Pisahkan sampah organik, anorganik, dan B3 di rumah menggunakan panduan pintar SampahKu.</p>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="step-card" data-reveal data-delay="100">
+        <div class="step-num">02</div>
+        <div class="step-icon">📷</div>
+        <h3>Scan</h3>
+        <p>Scan QR Code pada drop-point SampahKu terdekat atau gunakan AI scan untuk identifikasi otomatis.</p>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="step-card" data-reveal data-delay="200">
+        <div class="step-num">03</div>
+        <div class="step-icon">✅</div>
+        <h3>Verifikasi</h3>
+        <p>Tim verifikator kami memastikan kualitas dan berat sampah secara real-time via aplikasi.</p>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="step-card highlight-card" data-reveal data-delay="300">
+        <div class="step-num">04</div>
+        <div class="step-icon">🎁</div>
+        <h3>Reward</h3>
+        <p>Poin otomatis masuk ke akun. Tukar dengan voucher belanja, donasi, atau produk eco-premium.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── WASTE TYPES ───── -->
+  <section class="waste-section" id="waste">
+    <div class="section-header" data-reveal>
+      <div class="section-tag">Kategori Sampah</div>
+      <h2 class="section-title">Semua Jenis,<br><em>Semua Diterima</em></h2>
+    </div>
+    <div class="waste-grid">
+      <div class="waste-card" data-reveal data-delay="0">
+        <div class="waste-icon" style="background: #d4edda; color: #28a745;">🍃</div>
+        <h4>Organik</h4>
+        <p>Sisa makanan, daun, ranting</p>
+        <div class="waste-pts">5–15 pts/kg</div>
+      </div>
+      <div class="waste-card" data-reveal data-delay="80">
+        <div class="waste-icon" style="background: #cce5ff; color: #0066cc;">♻</div>
+        <h4>Plastik</h4>
+        <p>Botol, kantong, kemasan</p>
+        <div class="waste-pts">40–80 pts/kg</div>
+      </div>
+      <div class="waste-card" data-reveal data-delay="160">
+        <div class="waste-icon" style="background: #fff3cd; color: #d49400;">📰</div>
+        <h4>Kertas</h4>
+        <p>Koran, kardus, buku bekas</p>
+        <div class="waste-pts">30–60 pts/kg</div>
+      </div>
+      <div class="waste-card" data-reveal data-delay="240">
+        <div class="waste-icon" style="background: #e2e3e5; color: #555;">⚙</div>
+        <h4>Logam</h4>
+        <p>Kaleng, besi, aluminium</p>
+        <div class="waste-pts">50–100 pts/kg</div>
+      </div>
+      <div class="waste-card" data-reveal data-delay="320">
+        <div class="waste-icon" style="background: #d6e4ff; color: #2b6cb0;">💡</div>
+        <h4>Elektronik</h4>
+        <p>HP, kabel, baterai, charger</p>
+        <div class="waste-pts">100–200 pts/kg</div>
+      </div>
+      <div class="waste-card" data-reveal data-delay="400">
+        <div class="waste-icon" style="background: #ffe4e4; color: #c0392b;">⚠</div>
+        <h4>B3</h4>
+        <p>Cat, oli, bahan kimia rumah</p>
+        <div class="waste-pts">150–300 pts/kg</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── REWARDS ───── -->
+  <section class="rewards-section" id="rewards">
+    <div class="rewards-inner">
+      <div class="section-header" data-reveal>
+        <div class="section-tag light">Reward Store</div>
+        <h2 class="section-title light">Tukar Poin,<br><em>Dapat Hadiah Nyata</em></h2>
+        <p class="section-desc light">Poin kamu bisa ditukar dengan berbagai reward eksklusif dari brand partner kami.</p>
+      </div>
+      <div class="rewards-grid">
+        <div class="reward-card" data-reveal data-delay="0">
+          <div class="reward-img">☕</div>
+          <div class="reward-body">
+            <div class="reward-partner">Starbucks</div>
+            <h4>Free Drink Voucher</h4>
+            <p>Minuman favorit gratis, berlaku di semua outlet</p>
+            <div class="reward-footer">
+              <span class="reward-pts">500 pts</span>
+              <button class="btn-redeem" onclick="showToast('Reward diklaim!')">Klaim</button>
+            </div>
+          </div>
+        </div>
+        <div class="reward-card featured" data-reveal data-delay="100">
+          <div class="reward-badge">🔥 Populer</div>
+          <div class="reward-img">🛒</div>
+          <div class="reward-body">
+            <div class="reward-partner">Tokopedia</div>
+            <h4>Voucher Belanja Rp50.000</h4>
+            <p>Belanja apapun di Tokopedia tanpa minimum pembelian</p>
+            <div class="reward-footer">
+              <span class="reward-pts">1.000 pts</span>
+              <button class="btn-redeem" onclick="showToast('Reward diklaim!')">Klaim</button>
+            </div>
+          </div>
+        </div>
+        <div class="reward-card" data-reveal data-delay="200">
+          <div class="reward-img">🌱</div>
+          <div class="reward-body">
+            <div class="reward-partner">SampahKu</div>
+            <h4>Tanam Pohon Atas Namamu</h4>
+            <p>Kami tanam 1 pohon di hutan mangrove atas namamu</p>
+            <div class="reward-footer">
+              <span class="reward-pts">750 pts</span>
+              <button class="btn-redeem" onclick="showToast('Reward diklaim!')">Klaim</button>
+            </div>
+          </div>
+        </div>
+        <div class="reward-card" data-reveal data-delay="300">
+          <div class="reward-img">⛽</div>
+          <div class="reward-body">
+            <div class="reward-partner">Pertamina</div>
+            <h4>Cashback BBM Rp25.000</h4>
+            <p>Cashback langsung ke akun MyPertamina</p>
+            <div class="reward-footer">
+              <span class="reward-pts">800 pts</span>
+              <button class="btn-redeem" onclick="showToast('Reward diklaim!')">Klaim</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rewards-cta" data-reveal>
+        <button class="btn-pill btn-light">Lihat Semua Reward →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── LEADERBOARD ───── -->
+  <section class="leaderboard-section" id="leaderboard">
+    <div class="section-header" data-reveal>
+      <div class="section-tag">Kompetisi</div>
+      <h2 class="section-title">Top Impact<br><em>Citizens</em></h2>
+      <p class="section-desc">Para pahlawan lingkungan minggu ini. Apakah namamu ada di sini?</p>
+    </div>
+
+    <div class="lb-podium" data-reveal>
+      <div class="podium-item rank-2">
+        <div class="podium-avatar">F</div>
+        <div class="podium-info">
+          <div class="podium-name">Fachriana</div>
+          <div class="podium-pts">1,240 pts</div>
+        </div>
+        <div class="podium-bar" style="height:120px; background: #c0c0c0;">
+          <div class="podium-rank">2</div>
+        </div>
+      </div>
+      <div class="podium-item rank-1">
+        <div class="podium-crown">👑</div>
+        <div class="podium-avatar gold">K</div>
+        <div class="podium-info">
+          <div class="podium-name">Kholilatul F.</div>
+          <div class="podium-pts">2,850 pts</div>
+          <div class="podium-level">Platinum</div>
+        </div>
+        <div class="podium-bar" style="height:160px; background: var(--accent);">
+          <div class="podium-rank">1</div>
+        </div>
+      </div>
+      <div class="podium-item rank-3">
+        <div class="podium-avatar bronze">A</div>
+        <div class="podium-info">
+          <div class="podium-name">Arief Rahman</div>
+          <div class="podium-pts">980 pts</div>
+        </div>
+        <div class="podium-bar" style="height:90px; background: #cd7f32;">
+          <div class="podium-rank">3</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lb-list" data-reveal>
+      <div class="lb-row">
+        <span class="lb-rank">4</span>
+        <div class="lb-avatar" style="background: #e8f5e9;">S</div>
+        <div class="lb-name">Siti Nurhaliza</div>
+        <div class="lb-bar-wrap"><div class="lb-bar" style="width:72%"></div></div>
+        <div class="lb-pts">870 pts</div>
+      </div>
+      <div class="lb-row">
+        <span class="lb-rank">5</span>
+        <div class="lb-avatar" style="background: #e3f2fd;">B</div>
+        <div class="lb-name">Budi Santoso</div>
+        <div class="lb-bar-wrap"><div class="lb-bar" style="width:65%"></div></div>
+        <div class="lb-pts">785 pts</div>
+      </div>
+      <div class="lb-row highlight-row">
+        <span class="lb-rank you">Kamu</span>
+        <div class="lb-avatar you-av">U</div>
+        <div class="lb-name">Kamu 🔥</div>
+        <div class="lb-bar-wrap"><div class="lb-bar you-bar" style="width:48%"></div></div>
+        <div class="lb-pts">580 pts</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── IMPACT ───── -->
+  <section class="impact-section" id="impact">
+    <div class="section-header" data-reveal>
+      <div class="section-tag">Dampak Nyata</div>
+      <h2 class="section-title">Bersama Kita<br><em>Mengubah Jakarta</em></h2>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-card" data-reveal data-delay="0">
+        <div class="impact-number" data-count="1200">0</div>
+        <div class="impact-unit">kg</div>
+        <div class="impact-label">Sampah Terolah</div>
+        <div class="impact-sub">Setara mengurangi 2.4 ton CO₂</div>
+      </div>
+      <div class="impact-card" data-reveal data-delay="100">
+        <div class="impact-number" data-count="450">0</div>
+        <div class="impact-unit">+</div>
+        <div class="impact-label">Warga Aktif</div>
+        <div class="impact-sub">Di 12 kelurahan Jakarta</div>
+      </div>
+      <div class="impact-card" data-reveal data-delay="200">
+        <div class="impact-number" data-count="85">0</div>
+        <div class="impact-unit">k</div>
+        <div class="impact-label">Poin Terdistribusi</div>
+        <div class="impact-sub">Senilai Rp8,5 juta reward</div>
+      </div>
+      <div class="impact-card" data-reveal data-delay="300">
+        <div class="impact-number" data-count="24">0</div>
+        <div class="impact-unit"></div>
+        <div class="impact-label">Drop Points Aktif</div>
+        <div class="impact-sub">Tersebar di Jakarta Selatan</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── CTA BANNER ───── -->
+  <section class="cta-section" data-reveal>
+    <div class="cta-inner">
+      <div class="cta-text">
+        <h2>Mulai Perjalanan<br><em>Eco-Luxury</em>-mu Hari Ini</h2>
+        <p>Gratis selamanya. Tanpa kartu kredit. Mulai kurangi sampah dan kumpulkan poin sekarang.</p>
+      </div>
+      <div class="cta-actions">
+        <button class="btn-hero" onclick="openModal('register')">Daftar Sekarang — Gratis</button>
+        <div class="app-badges">
+          <div class="app-badge">
+            <span>📱</span> App Store
+          </div>
+          <div class="app-badge">
+            <span>🤖</span> Google Play
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── FOOTER ───── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <span class="logo-icon">♻</span>
+          <span>SampahKu</span>
+        </div>
+        <p>Ekosistem pengelolaan limbah premium untuk gaya hidup yang lebih bertanggung jawab.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn">ig</a>
+          <a href="#" class="social-btn">tw</a>
+          <a href="#" class="social-btn">yt</a>
+          <a href="#" class="social-btn">in</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Produk</div>
+        <a href="#">Scan QR</a>
+        <a href="#">Drop Points</a>
+        <a href="#">Reward Store</a>
+        <a href="#">Leaderboard</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Perusahaan</div>
+        <a href="#">Tentang Kami</a>
+        <a href="#">Karir</a>
+        <a href="#">Press Kit</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Dukungan</div>
+        <a href="#">FAQ</a>
+        <a href="#">Community</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Hubungi Kami</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SampahKu. Cleaning the earth, one point at a time.</span>
+      <span>Made with 💚 in Jakarta</span>
+    </div>
+  </footer>
+
+  <!-- ───── MOBILE BOTTOM NAV ───── -->
+  <nav class="mobile-nav">
+    <a href="#hero" class="mobile-nav-item active">
+      <span>🏠</span>
+      <span>Home</span>
+    </a>
+    <a href="#" class="mobile-nav-item" onclick="openModal('scan')">
+      <span>📷</span>
+      <span>Scan</span>
+    </a>
+    <a href="#rewards" class="mobile-nav-item">
+      <span>🎁</span>
+      <span>Reward</span>
+    </a>
+    <a href="#impact" class="mobile-nav-item">
+      <span>🌿</span>
+      <span>Dampak</span>
+    </a>
+  </nav>
+
+  <!-- ───── SCAN MODAL ───── -->
+  <div class="modal-overlay" id="modal-scan">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('scan')">✕</button>
+      <div class="modal-icon">📷</div>
+      <h3>Scan QR Code</h3>
+      <p>Arahkan kamera ke QR Code pada drop-point SampahKu terdekat untuk memulai.</p>
+      <div class="qr-demo">
+        <div class="qr-inner">
+          <div class="qr-grid" id="qr-grid"></div>
+        </div>
+        <div class="qr-scan-line" id="qr-scan-line"></div>
+        <div class="qr-corner tl"></div>
+        <div class="qr-corner tr"></div>
+        <div class="qr-corner bl"></div>
+        <div class="qr-corner br"></div>
+      </div>
+      <div class="scan-status" id="scan-status">Mencari QR Code…</div>
+      <button class="btn-pill btn-primary" onclick="simulateScan()">Simulasi Scan</button>
+    </div>
+  </div>
+
+  <!-- ───── LOGIN MODAL ───── -->
+  <div class="modal-overlay" id="modal-login">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('login')">✕</button>
+      <div class="modal-icon">🔐</div>
+      <h3>Masuk ke SampahKu</h3>
+      <div class="form-group">
+        <label>Email atau No. HP</label>
+        <input type="text" placeholder="email@contoh.com" class="form-input">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" placeholder="••••••••" class="form-input">
+      </div>
+      <button class="btn-pill btn-primary full-btn" onclick="showToast('Berhasil masuk!'); closeModal('login')">Masuk</button>
+      <div class="modal-divider">atau</div>
+      <button class="btn-pill btn-outline full-btn">Masuk dengan Google</button>
+      <p class="modal-switch">Belum punya akun? <a href="#" onclick="closeModal('login'); openModal('register')">Daftar gratis</a></p>
+    </div>
+  </div>
+
+  <!-- ───── REGISTER MODAL ───── -->
+  <div class="modal-overlay" id="modal-register">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('register')">✕</button>
+      <div class="modal-icon">🌿</div>
+      <h3>Mulai Perjalananmu</h3>
+      <div class="form-group">
+        <label>Nama Lengkap</label>
+        <input type="text" placeholder="Nama kamu" class="form-input">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="email@contoh.com" class="form-input">
+      </div>
+      <div class="form-group">
+        <label>Nomor HP</label>
+        <input type="tel" placeholder="+62 812 3456 7890" class="form-input">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" placeholder="Min. 8 karakter" class="form-input">
+      </div>
+      <button class="btn-pill btn-primary full-btn" onclick="showToast('Akun berhasil dibuat! Selamat datang 🎉'); closeModal('register')">Daftar Gratis</button>
+      <p class="modal-switch">Sudah punya akun? <a href="#" onclick="closeModal('register'); openModal('login')">Masuk</a></p>
+    </div>
+  </div>
+
+  <!-- ───── TOAST ───── -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
